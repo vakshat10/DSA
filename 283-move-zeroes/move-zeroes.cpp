@@ -2,15 +2,14 @@ class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
         int n = nums.size();
-        int left = 0, right = 0;
+        int left = 0;
 
         // right traverses the array
-        while(right < n) {
+        for(int right = 0; right < n; right++) {
             if(nums[right] != 0) {
                 swap(nums[left], nums[right]);
                 left++;
             }
-            right++;
         }
     }
 };
