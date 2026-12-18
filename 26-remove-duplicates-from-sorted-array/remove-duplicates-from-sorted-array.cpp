@@ -1,17 +1,25 @@
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-        if (nums.size()== 0)
-        return 0;
+        int n = nums.size();
+        if(n == 0) return 0;
 
-        int j = 1;
-        for(int i =1;i<nums.size();i++){
-            if(nums[i]!= nums[i-1]){
-                nums[j]= nums[i] ;
-                j++;
+        int left = 0;
+        int count = 1;
+
+        // right traverses the array
+        for(int right = 1; right < n; right++) {
+
+            // Found a new unique element
+            if(nums[right] != nums[left]) {
+                count++;
+
+                // Place unique element at the next position
+                nums[left + 1] = nums[right];
+                left++;
             }
         }
-        return j;
-    
+
+        return count;
     }
 };
