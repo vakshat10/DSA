@@ -13,12 +13,8 @@ public:
                 return false;
             }
         }
+        return false;
 
-        for (int i = 0; i < s.size(); i++) {
-            if (s[i] != ans[i])
-                return false;
-        }
-
-        return true;
+        
     }
 };
