@@ -21,10 +21,11 @@ public:
             }
 
             // if the stack is empty, nothing greater exists on the right
-            // otherwise the top is the nearest greater element
+           
             if (st.empty()) {
                 mpp[x] = -1;
             }
+            
             else {
                 mpp[x] = st.top();
             }
