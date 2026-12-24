@@ -2,7 +2,7 @@ class Solution {
 public:
     double myPow(double x, int n) {
 
-        long long power = n;
+        long long power = n; // handles INT_MIN case
 
 
         if (power < 0) {
