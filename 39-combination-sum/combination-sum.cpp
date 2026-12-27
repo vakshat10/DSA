@@ -1,34 +1,42 @@
-void solve(int index, int n, vector<int>& ds, int target,vector<vector<int>>& ans, vector<int>& candidates) {
-
-    if(target<0){
-        return;
-    }
-
-    if (index == n) {
-        if (target==0) {
-            ans.push_back(ds);
-        }
-        return;
-    }
-
-    ds.push_back(candidates[index]);
-    target -= candidates[index];
-    solve(index, n, ds, target, ans, candidates);
-
-    ds.pop_back();
-    target += candidates[index];
-    solve(index+1, n, ds, target, ans, candidates);
-}
-
 class Solution {
 public:
+    void solve(int index, vector<int>& ds, int target,
+               vector<vector<int>>& ans, vector<int>& candidates) {
+
+        if (target == 0) {
+            ans.push_back(ds);
+            return;
+        }
+
+        if (index == candidates.size()) {
+            return;
+        }
+
+        // Take
+        if (candidates[index] <= target) {
+            ds.push_back(candidates[index]);
+
+            solve(index, ds, target - candidates[index], ans, candidates);
+
+            ds.pop_back();
+        }
+        else {
+            return;  // Remaining candidates are also greater than target
+        }
+
+        // Not Take
+        solve(index + 1, ds, target, ans, candidates);
+    }
+
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
 
-        vector<int> ds;
-        vector<vector<int>> ans;
-        int n = candidates.size();
+        sort(candidates.begin(), candidates.end());
 
-        solve(0, n, ds,target, ans, candidates);
+        vector<vector<int>> ans;
+        vector<int> ds;
+
+        solve(0, ds, target, ans, candidates);
+
         return ans;
     }
 };
