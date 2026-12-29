@@ -1,32 +1,36 @@
 class Solution {
 public:
-    void solve(int index, int n, vector<int>& ds, int target, vector<vector<int>>& ans, vector<int>& candidates) {
+    void findCombination(int ind, int target, vector<int>& candidates,vector<vector<int>>& ans, vector<int>& ds) {
 
-        if (target == 0) {
-            ans.push_back(ds);
-            return;
+        
+            if (target == 0) {
+                ans.push_back(ds);
+                return;
+            }
+
+            if(ind == candidates.size()){
+                return;
+            }
+            
+        
+
+        // Take
+        if (candidates[ind] <= target) {
+            
+            ds.push_back(candidates[ind]);
+            findCombination(ind, target - candidates[ind], candidates, ans, ds);
+            ds.pop_back();
         }
 
-        if (index == n || target < 0) {
-            return;
-        }
-
-        // Take: reuse the same candidate
-        ds.push_back(candidates[index]);
-        solve(index,n, ds, target - candidates[index], ans, candidates);
-
-        ds.pop_back();
-
-        // Not Take: move to next candidate
-        solve(index + 1,n, ds, target, ans, candidates);
+        // Not Take
+        findCombination(ind + 1, target, candidates, ans, ds);
     }
 
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
-        int n = candidates.size();
         vector<vector<int>> ans;
         vector<int> ds;
 
-        solve(0, n, ds, target, ans, candidates);
+        findCombination(0, target, candidates, ans, ds);
 
         return ans;
     }
