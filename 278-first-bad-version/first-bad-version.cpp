@@ -10,7 +10,7 @@ public:
         while (low <= high) {
             int mid = low + (high - low) / 2;
 
-            if (isBadVersion(mid)) {
+            if (isBadVersion(mid) == true) {
                 ans = mid;       // Store possible answer
                 high = mid - 1;  // Search left
             }
